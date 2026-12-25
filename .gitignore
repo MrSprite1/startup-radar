@@ -1,0 +1,19 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Локальные данные пользователей
+data/users.json
+
+# Системные и редакторские файлы
+.vscode/
+.DS_Store
+Thumbs.db
+.vs/
+*.pyproj
+*.slnx
