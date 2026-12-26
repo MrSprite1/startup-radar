@@ -61,12 +61,11 @@ def score_program(profile, program, today=None):
 
 def explain_match(profile, program, reasons, today=None):
     d = days_left(program, today)
-    if reasons:
-        text = "; ".join(reasons)
-        text = text[0].upper() + text[1:]
-    else:
-        text = "Соответствует базовым условиям участия"
-    return f"{text}. Дедлайн: {program['deadline']} (через {d} дн.)."
+    items = list(reasons)
+    if not items:
+        items.append("Соответствует базовым условиям участия")
+    items.append(f"Дедлайн: {program['deadline']} (через {d} дн.)")
+    return items
 
 
 def recommend_programs(profile, programs, today=None):

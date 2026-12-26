@@ -195,5 +195,6 @@ else:
                     with col2:
                         st.metric("Релевантность, баллы", int(item["score"]))
                     st.write(p["description"])
-                    st.write(f"**Почему подходит:** {item['explanation']}")
+                    bullets = "\n".join(f"- {reason}" for reason in item["explanation"])
+                    st.markdown(f"**Почему подходит:**\n{bullets}")
                     st.link_button("Перейти к регистрации", p["link"])
